@@ -1,0 +1,251 @@
+body {
+    font-family: Arial, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    min-height: 100vh;
+    background-color: #f4f4f4;
+    margin: 20px;
+}
+
+.container {
+    background-color: #fff;
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    text-align: center;
+    max-width: 750px; 
+    width: 100%;
+    min-height: 600px;
+    display: flex; 
+    flex-direction: column;
+    align-items: center; 
+    justify-content: flex-start;
+}
+
+h1, h2, h3 {
+    color: #333;
+}
+
+.selection-screen, .game-screen {
+    width: 100%; 
+}
+
+.selection-screen button {
+    display: block;
+    width: 80%;
+    padding: 10px;
+    margin: 10px auto;
+    border: none;
+    border-radius: 5px;
+    background-color: #007bff;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.selection-screen button:hover {
+    background-color: #0056b3;
+}
+
+#mix-all-units-button {
+    background-color: #28a745;
+    margin-top: 20px;
+}
+
+#mix-all-units-button:hover {
+    background-color: #218838;
+}
+
+.mix-selection-container {
+    margin-top: 30px;
+    border-top: 1px solid #eee;
+    padding-top: 20px;
+}
+
+.unit-checkboxes {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 15px;
+    max-width: 700px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.unit-checkboxes label {
+    display: flex;
+    align-items: center;
+    background-color: #e9ecef;
+    padding: 8px 12px;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.unit-checkboxes label:hover {
+    background-color: #dee2e6;
+}
+
+.unit-checkboxes input[type="checkbox"] {
+    margin-right: 8px;
+    transform: scale(1.2);
+}
+
+#mix-selected-units-button {
+    background-color: #ffc107;
+    color: #333;
+    margin-top: 20px;
+}
+
+#mix-selected-units-button:hover {
+    background-color: #e0a800;
+}
+
+.hidden {
+    display: none;
+}
+
+.game-screen {
+    margin-top: 20px;
+}
+
+.card-display {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    align-content: flex-start;
+    gap: 15px;
+    margin-top: 20px;
+    width: calc(4 * 150px + 3 * 15px); /* Ширина, чтобы вместить 4 карточки + 3 gaps */
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.card-item, .card-placeholder {
+    width: 150px;
+    height: 150px;
+    border: 2px solid #ddd;
+    border-radius: 8px;
+    overflow: hidden;
+    background-color: #eee;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    transition: transform 0.2s ease, border-color 0.2s ease; /* Добавляем transition для border-color */
+    flex-shrink: 0;
+    box-sizing: border-box; 
+    perspective: 1000px; /* Для 3D-эффекта переворота */
+}
+
+/* Стили для переворота карточки */
+.card-item.is-flipped .card-inner {
+    transform: rotateY(180deg);
+}
+
+.card-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    text-align: center;
+    transition: transform 0.6s;
+    transform-style: preserve-3d;
+}
+
+.card-face {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    -webkit-backface-visibility: hidden; /* Safari */
+    backface-visibility: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.card-front {
+    background-color: #eee;
+    color: black;
+}
+
+.card-back {
+    background-color: #f0f0f0;
+    color: #555;
+    transform: rotateY(180deg);
+    font-size: 3em;
+    font-weight: bold;
+}
+
+
+.card-item {
+    cursor: pointer; /* Изменили на pointer для клика */
+}
+
+/* Подсветка при перетаскивании */
+.card-item.drag-over-highlight {
+    border: 2px dashed #007bff; /* Голубая пунктирная рамка при наведении */
+}
+
+.card-item.dragging {
+    opacity: 0.5;
+    transform: scale(1.05);
+}
+
+.card-item img {
+    max-width: 100%;
+    max-height: 100%;
+    display: block;
+    object-fit: contain;
+}
+
+.game-controls {
+    margin-top: 20px;
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.game-controls button {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    background-color: #6c757d;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    min-width: 120px;
+}
+
+.game-controls button:hover {
+    background-color: #5a6268;
+}
+
+#add-card-button {
+    background-color: #17a2b8;
+}
+
+#add-card-button:hover {
+    background-color: #138496;
+}
+
+#back-to-selection {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    background-color: #6c757d;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    margin-top: 20px;
+    min-width: 120px;
+}
+
+#back-to-selection:hover {
+    background-color: #5a6268;
+}

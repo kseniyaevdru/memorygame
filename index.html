@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Memory Game - Demo</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Memory Game</h1>
+
+        <!-- Экран выбора юнитов скрыт и не используется в демо-версии -->
+        <div id="unit-selection" class="selection-screen hidden">
+        </div>
+
+        <!-- Игровой экран отображается сразу -->
+        <div id="game-screen" class="game-screen">
+            <h2 id="current-unit-title">Unit 9: Our clothes</h2>
+            <div id="card-display" class="card-display">
+                <!-- Здесь будут отображаться карточки и плейсхолдеры -->
+            </div>
+            <div class="game-controls">
+                <button id="add-card-button">Add Card</button>
+                <button id="remove-card-button">Remove Card</button>
+            </div>
+            <!-- Кнопка "Назад" удалена, так как нет экрана выбора -->
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
